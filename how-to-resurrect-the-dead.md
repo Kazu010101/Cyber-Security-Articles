@@ -373,24 +373,27 @@ This is worth stating plainly because it is realistic. Cell reuse happens **per 
 
 ---
 
-## 3. Conclusion and next step
+## 3. Conclusion and next steps
 
-### What Part 1 established
+### Key findings from Part 1
 
-- Deleting from the Windows registry does not erase the data. It marks the space as reusable, and the content survives until something overwrites it (Thomassen, 2008; Via, 2019).
-- **Rebooting between creating and deleting the artifact is essential.** Without it, the change may live and die entirely in memory and never reach the disk at all, leaving nothing to recover.
-- Recovery is a race against cell reuse. Nothing is guaranteed, and acquiring early matters.
-- There is a critical difference between recovering **data** and recovering **location**, and only the second one carries real evidential weight (Carvey, 2008).
-- Deleting a key rather than a value is what makes an associated, path-preserving recovery possible.
-- A deleted persistence key on Windows 7 was successfully recovered with its full registry path intact, using free tools.
+This first part examines whether a registry key deleted by a threat actor can be recovered from the hive, and whether that recovery retains enough details to serve as evidence. By using a Windows 7 virtual machine and free tools such as FTK Imager and Registry Explorer, this lab simulates a creation of persistence key under the user’s Run key, its deletion for mimicking anti-forensic technique, and subsequent recovery from NTUSER.DAT with its full registry path intact. 
 
-### What is coming next
+The results confirm that deletion in the Windows registry does not completely erase data. When a key or value is deleted, the cell that held it is marked as unallocated, and its contents remain in the hive file until registry activity reuses that space (Thomassen, 2008; Via, 2019). Furthermore, due to the fact that Windows flushes registry to disk lazily (Microsoft, n.d.), a reboot between creation and deletion was necessary to commit the artifact to disk. In other words, if an entry is created and deleted within one session, it may only exist in memory and never be written to the hive. Hence, it leaves nothing for an investigator to recover. 
 
-**Part 2: The Modern Windows Problem.** The identical procedure was run on Windows 11, and the results were noticeably different, particularly around how quickly free cells get reused and what happened to the registry backup folder. Part 2 covers that comparison honestly, including the attempts that failed and why.
+Recovery therefore depends on the state of the deleted cells at the time of acquisition. Once a cell is reallocated, its former contents may be partly or fully overwritten with new data. The lab reproduces this as the recovery attempt only recovers one of the two planted values. This shows that during a forensic investigation, time is of the essence and a recovered artifact should be corroborated with other findings.
+
+The most significant finding concerns the difference between recovering data and recovering its initial location. When only a value was deleted from a key that remains in place, the data is recovered without any path as an unassociated record. However, when the entire key is deleted, the deleted key cells retain the pointer to the parent key, which allows Registry Explorer to rebuild the full path and present the result as an associated record. Consequently, the latter carries more evidential weight in a forensic investigation as Carvey (2008) argues that only the associated result that links the artifact to its initial location proves its persistence mechanism.
+
+
+### What Comes Next?
+
+**Part 2: The Modern Windows Problem.** The next part examines whether the same technique yields the same comparable results on Windows 11. It turns out that the result is different, most notably in how quickly deleted cells are reused. Part 2 presents this comparison, including the recovery attempts that are failed and the technical factors that might account for them. The comparison addresses two questions raised by Part 1: how much evidence remains recoverable once a registry artifact has been deleted on Windows 11, and what might be the conditions that determine whether its original location can still be established which also provide further insight regarding the behaviour of the registry backup folder. 
+
 
 ### Credit
 
-This lab was built and documented as part of my ongoing learning through the **CyLynk** platform. Thanks to Sammy Chuks and CyLynk for providing the structure and direction that turned this pile of miserable daydreaming SOC-analyst-to-be's scattered forensic curiosity into an actual, reproducible investigation.
+This lab was built and documented as part of my ongoing learning through the CyLynk platform. Thanks to Sammy Chuks and CyLynk for providing the structure and direction that turned this pile of miserable daydreaming SOC-analysts-to-be's scattered forensic curiosity into an actual, reproducible investigation. Credit to [Alex](https://www.linkedin.com/in/alexander-vyrodov-a7240a202/) and [Jeffery](https://www.linkedin.com/in/jeffery-andoh-235024223/) for acting as reviewers and editors.
 
 ---
 
