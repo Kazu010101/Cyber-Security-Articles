@@ -284,7 +284,7 @@ This is also realistic from a threat perspective. Plenty of real persistence is 
 #### Step 1: Bury the body
 
 Signed in as `regdemo`, the persistence key was created using the two commands broken down in Section 2.4.
-<img width="940" height="367" alt="image" src="https://github.com/Kazu010101/Cyber-Security-Articles/blob/main/Figure%204.png" />
+<img width="940" height="367" alt="image" src="https://github.com/Kazu010101/Cyber-Security-Articles/blob/main/Figure%204%20replacement.png" />
 
 *Figure 4. The persistence key created successfully under the Run key.*
 
@@ -302,7 +302,7 @@ reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Run\ResurrectionDemo"
 ```
 
 Opening Regedit afterwards, the Run key looks completely clean. To a responder inspecting the live registry, this persistence never existed.
-<img width="940" height="367" alt="image" src="https://github.com/Kazu010101/Cyber-Security-Articles/blob/main/Screenshot%202026-07-22%20204124.png" />
+<img width="940" height="367" alt="image" src="https://github.com/Kazu010101/Cyber-Security-Articles/blob/main/regedit%20revision%203.png" />
 
 *Figure 5. The Run key after deletion. The entire key is deleted in Regedit.*
 
