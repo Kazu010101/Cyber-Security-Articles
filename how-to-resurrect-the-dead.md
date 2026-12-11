@@ -7,7 +7,7 @@ tags:
   - blue-team
   - portfolio
 Type: Article
-Version: 0.2 (Draft - Contently Undergoing Review by CyLynk)
+Version: Final - Published at Cylynk Platform (https://www.cylynk.com/blogs/resurrecting-the-dead-windows-registry-dfir-recovery)
 Created: 2026-07-10
 Audience: Entry level security analyst / digital forensic
 ---
